@@ -6,6 +6,8 @@
 #include "connection.hpp"
 #include "controller.hpp"
 
+Q_MOC_INCLUDE("workspace.hpp")
+
 namespace qs::i3::ipc {
 
 ///! I3/Sway monitors

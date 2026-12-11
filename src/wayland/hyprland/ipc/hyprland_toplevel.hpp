@@ -11,6 +11,9 @@
 #include "../../toplevel_management/qml.hpp"
 #include "connection.hpp"
 
+Q_MOC_INCLUDE("monitor.hpp")
+Q_MOC_INCLUDE("workspace.hpp")
+
 namespace qs::hyprland::ipc {
 
 //! Hyprland Toplevel

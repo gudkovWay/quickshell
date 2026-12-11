@@ -9,6 +9,8 @@
 
 #include "node.hpp"
 
+Q_MOC_INCLUDE("qml.hpp")
+
 namespace qs::service::pipewire {
 
 class PwNodeIface;
