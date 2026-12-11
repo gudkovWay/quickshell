@@ -3,12 +3,14 @@
 #include <qcontainerfwd.h>
 #include <qdebug.h>
 #include <qimage.h>
+#include <qimagereader.h>
 #include <qlogging.h>
 #include <qmap.h>
 #include <qobject.h>
 #include <qpixmap.h>
 #include <qqmlengine.h>
 #include <qtypes.h>
+#include <qurl.h>
 
 namespace {
 
@@ -69,6 +71,20 @@ QImage QsImageProvider::requestImage(const QString& id, QSize* size, const QSize
 		qWarning() << "Requested image from unknown handle" << id;
 		return QImage();
 	}
+}
+
+QImage QsCoverImageProvider::requestImage(const QString& id, QSize* size, const QSize& requestedSize) {
+	QImageReader reader(QUrl::fromPercentEncoding(id.toUtf8()));
+	const auto native = reader.size();
+	if (size) *size = native;
+
+	// Preserve the full crop on each output. Leave enlargement to texture sampling instead
+	// of retaining a screen-sized, interpolated copy of a smaller image in the Qt pixmap cache.
+	if (!requestedSize.isEmpty() && native.width() > requestedSize.width()
+	    && native.height() > requestedSize.height()) {
+		reader.setScaledSize(native.scaled(requestedSize, Qt::KeepAspectRatioByExpanding));
+	}
+	return reader.read();
 }
 
 QPixmap

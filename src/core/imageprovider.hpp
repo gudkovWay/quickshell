@@ -14,6 +14,12 @@ public:
 	QImage requestImage(const QString& id, QSize* size, const QSize& requestedSize) override;
 };
 
+class QsCoverImageProvider: public QQuickImageProvider {
+public:
+	explicit QsCoverImageProvider(): QQuickImageProvider(QQuickImageProvider::Image) {}
+	QImage requestImage(const QString& id, QSize* size, const QSize& requestedSize) override;
+};
+
 class QsPixmapProvider: public QQuickImageProvider {
 public:
 	explicit QsPixmapProvider(): QQuickImageProvider(QQuickImageProvider::Pixmap) {}

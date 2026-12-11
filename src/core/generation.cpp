@@ -56,6 +56,7 @@ EngineGeneration::EngineGeneration(const QDir& rootPath, QmlScanner scanner)
 
 	this->engine->addImageProvider("icon", new IconImageProvider());
 	this->engine->addImageProvider("qsimage", new QsImageProvider());
+	this->engine->addImageProvider("qscover", new QsCoverImageProvider());
 	this->engine->addImageProvider("qspixmap", new QsPixmapProvider());
 
 	QsEnginePlugin::runConstructGeneration(*this);
